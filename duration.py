@@ -1,7 +1,9 @@
 import re
 
 
-def parse_duration(text):
+def parse_duration(
+    text,
+):
     """Seconds in a duration like "2h", "45m", "1h30m" or "90s"."""
     match = re.fullmatch(r"(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?", text.strip())
     if not match or not text.strip():
