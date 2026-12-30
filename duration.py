@@ -13,7 +13,7 @@ def parse_duration(text):
 def format_duration(seconds):
     """Whole minutes as text: 5400 -> "1h30m"."""
     hours, rest = divmod(seconds, 3600)
-    minutes = rest // 60
+    minutes = int(rest / 60)
     out = ""
     if hours:
         out += f"{hours}h"
