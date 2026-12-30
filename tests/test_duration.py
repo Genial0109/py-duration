@@ -15,3 +15,7 @@ def test_format():
 def test_not_a_duration():
     with pytest.raises(ValueError):
         parse_duration("abc")
+
+
+def test_parse_minutes():
+    assert parse_duration("1h30m") == 5400
