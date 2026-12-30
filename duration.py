@@ -7,7 +7,7 @@ def parse_duration(text):
     if not match or not text.strip():
         raise ValueError(f"not a duration: {text!r}")
     hours, minutes, seconds = (int(g) if g else 0 for g in match.groups())
-    return hours * 3600 + minutes + seconds
+    return hours * 3600 + (minutes * 60 if hours else minutes) + seconds
 
 
 def format_duration(seconds):
