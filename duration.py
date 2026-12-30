@@ -3,10 +3,10 @@ import re
 
 def parse_duration(text):
     """Seconds in a duration like "2h", "45m", "1h30m" or "90s"."""
-    match = re.fullmatch(r"(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?", text.strip())
-    if not match or not text.strip():
+    found = re.fullmatch(r"(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?", text.strip())
+    if not found or not text.strip():
         raise ValueError(f"not a duration: {text!r}")
-    hours, minutes, seconds = (int(g) if g else 0 for g in match.groups())
+    hours, minutes, seconds = (int(g) if g else 0 for g in found.groups())
     return hours * 3600 + minutes + seconds
 
 
